@@ -14,6 +14,8 @@ class Display {
   void showMessage(const Message& message);
   void showError(const String& reason);
 
+  void showWifiSetup(const String& apName, const String& address);
+
   void setBrightness(uint8_t percent);
 
  private:
@@ -22,5 +24,5 @@ class Display {
   void drawBody(const String& text);
 
   Adafruit_SSD1306 screen;
-  bool ready;  
+  bool ready; 
 };
