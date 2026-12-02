@@ -62,5 +62,9 @@ void MqttPublisher::send(const char* topic, const char* payload, bool retained) 
     Serial.print(topic);
     Serial.print(" ");
     Serial.println(payload);
+  } else {
+    // Broker injoignable : la publication est perdue (QoS 0), on le signale dans le moniteur série
+    Serial.print("[Mqtt] publish skipped (not connected) ");
+    Serial.println(topic);
   }
 }

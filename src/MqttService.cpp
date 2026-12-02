@@ -110,6 +110,12 @@ void MqttService::onMessage(char* topic, uint8_t* payload, unsigned int length) 
   memcpy(text, payload, copied);
   text[copied] = '\0';
 
+  if (copied < length) {
+    // Message plus long que la mémoire tampon : il sera rejeté par la validation JSON
+    Serial.print("[Mqtt] payload truncated on ");
+    Serial.println(topic);
+  }
+
   for (int i = 0; i < subscriptionCount; i++) {
     if (strcmp(subscriptions[i].topic, topic) == 0 && subscriptions[i].handler) {
       subscriptions[i].handler(text);
