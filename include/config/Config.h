@@ -10,10 +10,8 @@ constexpr uint8_t BUTTON_PIN = 35;
 constexpr uint8_t LED_PIN = 26;
 constexpr bool LED_ACTIVE_HIGH = true;
 
-constexpr unsigned long BUTTON_DEBOUNCE_MS = 10;
+constexpr unsigned long BUTTON_DEBOUNCE_MS = 50;
 
-
-// Écran OLED SSD1306 128x64 en I2C (broches I2C par défaut de l'ESP32)
 constexpr uint8_t OLED_WIDTH = 128;
 constexpr uint8_t OLED_HEIGHT = 64;
 constexpr uint8_t OLED_I2C_ADDRESS = 0x3C; 
@@ -30,7 +28,17 @@ constexpr uint8_t MAX_BRIGHTNESS_PCT = 100;
 constexpr unsigned int MIN_DISPLAY_DURATION_S = 1;
 constexpr unsigned int MAX_DISPLAY_DURATION_S = 300;
 
-#define WIFI_RETRY_INTERVAL_MS 5000
+constexpr unsigned long WIFI_RETRY_INTERVAL_MS = 10000;
+constexpr unsigned long WIFI_PORTAL_AFTER_MS = 60000;
+constexpr const char* WIFI_PORTAL_AP_NAME = "SmartDisplay-AP";
+constexpr unsigned long WIFI_PORTAL_TIMEOUT_S = 120;
+
+constexpr const char* WIFI_PORTAL_ADDRESS = "192.168.4.1";
+
+constexpr unsigned long WIFI_RESET_HOLD_MS = 3000;
+
+constexpr uint8_t BUTTON_PRESSED_LEVEL = HIGH;
+
 
 #define MQTT_HOST "mqtt.edwrdl-cedric.com"
 #define MQTT_PORT 3005

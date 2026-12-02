@@ -40,6 +40,7 @@ bool wrapText(const String& text, bool breakOnSpaces, unsigned int starts[],
     lineCount++;
 
     start = end;
+
     while (breakOnSpaces && start < length && text.charAt(start) == ' ') {
       start++;
     }
@@ -47,7 +48,7 @@ bool wrapText(const String& text, bool breakOnSpaces, unsigned int starts[],
   return start >= length;
 }
 
-}  // namespace
+}  
 
 Display::Display()
     : screen(Config::OLED_WIDTH, Config::OLED_HEIGHT, &Wire, -1), ready(false) {}
@@ -140,5 +141,21 @@ void Display::showError(const String& reason) {
   screen.clearDisplay();
   drawHeader(Icons::ERROR, "ERROR");
   drawBody(reason);
+  screen.display();
+}
+
+void Display::showWifiSetup(const String& apName, const String& address) {
+  if (!ready) return;
+
+  screen.clearDisplay();
+  drawHeader(Icons::INFO, "WIFI");
+  screen.setTextSize(1);
+  screen.setCursor(BODY_X, BODY_Y);
+  screen.print("Join network:");
+  screen.setCursor(BODY_X, BODY_Y + LINE_HEIGHT);
+  screen.print(apName);
+  screen.setCursor(BODY_X, BODY_Y + 2 * LINE_HEIGHT);
+  screen.print("Open ");
+  screen.print(address);
   screen.display();
 }
