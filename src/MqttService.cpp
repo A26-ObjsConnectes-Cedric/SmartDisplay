@@ -28,7 +28,7 @@ void MqttService::begin() {
     onMessage(topic, payload, length);
   });
 
-  lastAttemptMs = millis() - MQTT_RECONNECT_INTERVAL_MS;
+  lastAttemptMs = millis() - Config::MQTT_RECONNECT_INTERVAL_MS;
 }
 
 bool MqttService::subscribe(const char* topic, MessageHandler handler) {
@@ -67,7 +67,7 @@ void MqttService::update() {
 
   if (!connected) {
     if (WiFi.status() == WL_CONNECTED &&
-        millis() - lastAttemptMs >= MQTT_RECONNECT_INTERVAL_MS) {
+        millis() - lastAttemptMs >= Config::MQTT_RECONNECT_INTERVAL_MS) {
       lastAttemptMs = millis();
       connectToBroker();
     }

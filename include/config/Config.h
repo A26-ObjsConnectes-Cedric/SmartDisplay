@@ -4,7 +4,7 @@
 
 namespace Config {
 
-#define SERIAL_BAUD_RATE 115200
+constexpr unsigned long SERIAL_BAUD_RATE = 115200;
 
 constexpr uint8_t BUTTON_PIN = 35;
 constexpr uint8_t LED_PIN = 26;
@@ -39,11 +39,10 @@ constexpr unsigned long WIFI_RESET_HOLD_MS = 3000;
 
 constexpr uint8_t BUTTON_PRESSED_LEVEL = HIGH;
 
-
-#define MQTT_HOST "mqtt.edwrdl-cedric.com"
-#define MQTT_PORT 3005
-#define MQTT_CLIENT_ID "smartdisplay-esp32"
-#define MQTT_RECONNECT_INTERVAL_MS 5000
+constexpr const char* MQTT_HOST = "mqtt.edwrdl-cedric.com";
+constexpr uint16_t MQTT_PORT = 3005;
+constexpr const char* MQTT_CLIENT_ID = "smartdisplay-esp32";
+constexpr unsigned long MQTT_RECONNECT_INTERVAL_MS = 5000;
 
 constexpr const char* MQTT_TOPIC_CMD = "ariane/smartdisplay/cmd";
 constexpr const char* MQTT_TOPIC_STATE = "ariane/smartdisplay/state";
@@ -53,6 +52,4 @@ constexpr const char* MQTT_TOPIC_ACK = "ariane/smartdisplay/ack";
 
 constexpr const char* MQTT_WILL_PAYLOAD = "{\"state\":\"OFFLINE\"}";
 
-;
-
-} 
+}  // namespace Config

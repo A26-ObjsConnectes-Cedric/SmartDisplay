@@ -26,10 +26,10 @@ LedActuator led(Config::LED_PIN);
 WifiService wifi(Config::WIFI_PORTAL_AP_NAME, Secrets::PORTAL_PASSWORD);
 
 ResetButton resetButton(Config::BUTTON_PIN, Config::BUTTON_PRESSED_LEVEL, Config::WIFI_RESET_HOLD_MS);
-MqttService mqtt(MQTT_HOST, MQTT_PORT, MQTT_CLIENT_ID,
+MqttService mqtt(Config::MQTT_HOST, Config::MQTT_PORT, Config::MQTT_CLIENT_ID,
                  Secrets::MQTT_USER, Secrets::MQTT_PASSWORD);
 
-                 SourceMqtt sourceMqtt(mqtt, Config::MQTT_TOPIC_CMD);
+SourceMqtt sourceMqtt(mqtt, Config::MQTT_TOPIC_CMD);
 ConfigSourceMqtt configSource(mqtt, Config::MQTT_TOPIC_CONFIG);
 StateMachine stateMachine(&sourceMqtt, &display, &led);
 
@@ -55,7 +55,7 @@ void onWifiEvent(WifiService::Event event) {
 }
 
 void setup() {
-  Serial.begin(SERIAL_BAUD_RATE);
+  Serial.begin(Config::SERIAL_BAUD_RATE);
 
   led.begin();
   if (!display.begin()) {
