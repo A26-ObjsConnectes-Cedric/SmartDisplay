@@ -3,7 +3,16 @@
 #include "interfaces/IEventPublisher.h"
 #include "services/MqttService.h"
 
-
+// Publication MQTT des événements du panneau (au format JSON).
+// Responsabilité : transformer un état ou un message en JSON et le publier.
+//
+//   topic state (conservé) : {"state":"DISPLAYING","led":true,"uptime_s":123}
+//   topic data             : {"id":"msg-001","text":"Meeting at 2 PM","type":"info"}
+//   topic ack (message)    : {"id":"msg-001","status":"displayed","type":"info"}
+//   topic ack (config)     : {"status":"configured","display_duration_s":10,"brightness_pct":80}
+//
+// Si le broker est inaccessible, l'événement est perdu : l'état est de toute façon
+// republié à la reconnexion.
 class MqttPublisher : public IEventPublisher {
  public:
   MqttPublisher(MqttService& mqtt, const char* stateTopic, const char* dataTopic,

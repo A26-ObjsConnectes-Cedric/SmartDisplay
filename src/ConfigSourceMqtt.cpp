@@ -18,9 +18,11 @@ void ConfigSourceMqtt::onPayload(const char* payload) {
   } else {
     Serial.print("[Json] config rejected: ");
     Serial.println(error);
+    // Une configuration vide (valid = false) fera passer la machine à états en ERROR
     pendingConfig = PanelConfig();
   }
 
+  // Une seule configuration à la fois : la plus récente remplace celle non lue
   hasPending = true;
 }
 

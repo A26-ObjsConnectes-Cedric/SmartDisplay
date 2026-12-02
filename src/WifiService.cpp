@@ -24,16 +24,17 @@ void WifiService::notify(Event event) {
 }
 
 void WifiService::begin() {
-
+  // Mode station : l'ESP32 se connecte à un routeur
   WiFi.mode(WIFI_STA);
 
+  // Le portail ne doit jamais bloquer loop() : on l'alimente avec process() à chaque tour
   manager.setConfigPortalBlocking(false);
   manager.setConfigPortalTimeout(Config::WIFI_PORTAL_TIMEOUT_S);
 
   if (manager.getWiFiIsSaved()) {
     startConnecting();
   } else {
-
+    // Première utilisation : aucun réseau mémorisé, on ouvre directement le portail
     Serial.println("[Wifi] no saved network");
     startPortal();
   }
@@ -45,7 +46,7 @@ void WifiService::startConnecting() {
   lastAttemptAt = phaseStartedAt;
 
   Serial.println("[Wifi] connecting to the saved network");
-
+  // Sans paramètre : l'ESP32 utilise le réseau mémorisé
   WiFi.disconnect();
   WiFi.begin();
 }
@@ -81,7 +82,7 @@ void WifiService::update() {
         Serial.println(localIp());
         notify(Event::CONNECTED);
       } else if (millis() - phaseStartedAt >= Config::WIFI_PORTAL_AFTER_MS) {
-
+        // Réseau introuvable depuis trop longtemps : on propose de le reconfigurer
         startPortal();
       } else if (millis() - lastAttemptAt >= Config::WIFI_RETRY_INTERVAL_MS) {
         lastAttemptAt = millis();
@@ -93,7 +94,7 @@ void WifiService::update() {
 
     case Phase::CONNECTED:
       if (!connected) {
-
+        // Après une perte, la reconnexion est immédiate (pas d'attente de l'intervalle)
         Serial.println("[Wifi] connection lost");
         startConnecting();
       }
@@ -102,7 +103,7 @@ void WifiService::update() {
     case Phase::PORTAL:
       manager.process();
       if (connected) {
-
+        // Un réseau a été saisi dans le portail (ou le réseau mémorisé est revenu)
         if (manager.getConfigPortalActive()) {
           manager.stopConfigPortal();
         }
@@ -112,7 +113,7 @@ void WifiService::update() {
         notify(Event::PORTAL_CLOSED);
         notify(Event::CONNECTED);
       } else if (!manager.getConfigPortalActive()) {
-
+        // Délai du portail écoulé sans configuration : on réessaie le réseau mémorisé
         Serial.println("[Wifi] portal closed (timeout)");
         notify(Event::PORTAL_CLOSED);
         if (manager.getWiFiIsSaved()) {

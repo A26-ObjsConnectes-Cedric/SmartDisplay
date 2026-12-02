@@ -3,7 +3,8 @@
 #include <ArduinoJson.h>
 
 namespace {
-
+// Taille du tampon JSON. Le pire cas (texte de 60 caractères tous échappés par
+// ArduinoJson, plus l'identifiant) reste largement en dessous.
 const size_t JSON_BUFFER_SIZE = 384;
 }  // namespace
 
@@ -19,7 +20,7 @@ void MqttPublisher::publishState(const char* stateName, bool ledOn) {
 
   char buffer[JSON_BUFFER_SIZE];
   serializeJson(doc, buffer, sizeof(buffer));
-  
+  // L'état est conservé par le broker : un nouvel abonné (Node-RED) reçoit le dernier état
   send(stateTopic, buffer, true);
 }
 

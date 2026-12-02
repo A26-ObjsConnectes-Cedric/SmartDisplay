@@ -11,12 +11,14 @@ bool MessageParser::parse(const char* payload, Message& message, String& error) 
     return false;
   }
 
+  // Un message est un objet JSON : {...}
   if (!doc.is<JsonObject>()) {
     error = "JSON object expected";
     return false;
   }
 
- 
+  // is<const char*>() est vrai seulement pour un texte : un champ absent,
+  // nul, numérique ou booléen est refusé
   if (!doc["id"].is<const char*>()) {
     error = "field 'id' missing or not a string";
     return false;

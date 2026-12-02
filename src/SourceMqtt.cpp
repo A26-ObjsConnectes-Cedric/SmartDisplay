@@ -18,9 +18,11 @@ void SourceMqtt::onPayload(const char* payload) {
   } else {
     Serial.print("[Json] rejected: ");
     Serial.println(error);
+    // Un message vide est invalide : la machine à états affichera l'erreur
     pendingMessage = Message();
   }
 
+  // Un seul message à la fois : s'il y en a déjà un non lu, le plus récent le remplace
   hasPending = true;
 }
 
