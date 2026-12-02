@@ -50,6 +50,16 @@ bool MessageParser::parse(const char* payload, Message& message, String& error) 
     return false;
   }
 
+  // L'écran OLED n'affiche que l'ASCII imprimable (32 à 126) : un accent ou un
+  // caractère de contrôle donnerait un symbole illisible
+  for (size_t i = 0; i < textLength; i++) {
+    unsigned char c = static_cast<unsigned char>(text[i]);
+    if (c < 0x20 || c > 0x7E) {
+      error = "field 'text' must be printable ASCII";
+      return false;
+    }
+  }
+
   MessageType messageType;
   if (strcmp(type, "info") == 0) {
     messageType = MessageType::NORMAL;
