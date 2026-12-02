@@ -4,3 +4,6 @@
 .vscode/launch.json
 .vscode/ipch/
 include/config/secrets.h
+
+# Fichiers verrous temporaires de Word
+~$*
