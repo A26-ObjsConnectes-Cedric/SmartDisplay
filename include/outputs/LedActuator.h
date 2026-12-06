@@ -8,7 +8,6 @@ class LedActuator {
  public:
   explicit LedActuator(uint8_t ledPin);
 
-  // Configure la broche en sortie et éteint la DEL
   void begin();
 
   void turnOn();

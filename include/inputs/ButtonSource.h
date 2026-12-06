@@ -9,14 +9,11 @@ class ButtonSource : public IMessageSource {
  public:
   explicit ButtonSource(uint8_t buttonPin);
 
-  // Configure la broche et mémorise le niveau « bouton relâché »
   void begin() override;
 
-  // Lecture non bloquante : un appui (après anti-rebond) fournit le message de test suivant
   bool readMessage(Message& message) override;
 
  private:
-  // Retourne true une seule fois par appui (passage du niveau de repos à l'autre niveau)
   bool wasPressed();
 
   uint8_t buttonPin;

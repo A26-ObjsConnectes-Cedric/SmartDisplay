@@ -15,7 +15,13 @@
 //   ACK_SENT         accusé publié ; le message reste affiché jusqu'à la fin de la durée
 //   CONFIGURING      une configuration reçue est appliquée
 //   ERROR            message ou configuration invalide
-enum class State { IDLE, MESSAGE_RECEIVED, DISPLAYING, ACK_SENT, CONFIGURING, ERROR };
+enum class State 
+{ 
+  IDLE, 
+  MESSAGE_RECEIVED, 
+  DISPLAYING, ACK_SENT, 
+  CONFIGURING, ERROR 
+};
 
 // Logique applicative du panneau.
 // Responsabilité : coordonner la source, l'affichage et la DEL selon l'état courant.
@@ -27,7 +33,6 @@ class StateMachine {
 
   void begin();
 
-  // À appeler à chaque tour de loop() : reste non bloquant (aucun delay()).
   void update();
 
   State getState() const;

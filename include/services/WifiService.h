@@ -26,10 +26,8 @@ class WifiService {
 
   void setEventHandler(std::function<void(Event)> handler);
 
-  // Démarre la connexion (retourne tout de suite)
   void begin();
 
-  // À appeler à chaque tour de loop()
   void update();
 
   // Efface le réseau mémorisé et ouvre tout de suite le portail de configuration
@@ -43,7 +41,12 @@ class WifiService {
   String localIp() const;
 
  private:
-  enum class Phase { CONNECTING, CONNECTED, PORTAL };
+  enum class Phase 
+  { 
+    CONNECTING, 
+    CONNECTED, 
+    PORTAL 
+  };
 
   void startConnecting();
   void startPortal();

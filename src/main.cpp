@@ -46,7 +46,7 @@ void showWifiSetupScreen() {
   setupScreenShown = true;
 }
 
-// Réaction aux événements du Wi-Fi : le service ne connaît pas l'écran, c'est main qui les relie
+// Réaction aux événements du Wi-Fi 
 void onWifiEvent(WifiService::Event event) {
   if (event == WifiService::Event::PORTAL_STARTED) {
     // On ne remplace jamais un message en cours d'affichage

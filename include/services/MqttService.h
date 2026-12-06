@@ -65,12 +65,12 @@ class MqttService {
   const char* clientId;
   const char* user;
   const char* password;
-  const char* willTopic;    // nullptr : pas de dernière volonté
+  const char* willTopic;    
   const char* willPayload;
   ConnectHandler connectHandler;
 
   WiFiClient wifiClient;
-  PubSubClient client;  // doit être déclaré après wifiClient (il l'utilise)
+  PubSubClient client;  
 
   Subscription subscriptions[MAX_SUBSCRIPTIONS];
   int subscriptionCount;

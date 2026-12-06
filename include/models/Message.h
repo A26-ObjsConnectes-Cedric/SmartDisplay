@@ -3,7 +3,11 @@
 #include <Arduino.h>
 
 // Type d'un message : information normale ou alerte (allume la DEL)
-enum class MessageType { NORMAL, ALERT };
+enum class MessageType 
+{ 
+  NORMAL, 
+  ALERT 
+};
 
 // Représente un message à afficher sur le panneau.
 // Responsabilité : contenir l'identifiant, le texte et le type, et savoir si le message est valide.

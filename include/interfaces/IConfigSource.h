@@ -7,7 +7,7 @@ class IConfigSource {
  public:
   virtual ~IConfigSource() {}
 
-  // Prépare la source (abonnement au topic, par exemple)
+  // Prépare la source (abonnement au topic)
   virtual void begin() = 0;
 
   // Lecture non bloquante : retourne true si une configuration (valide ou refusée)

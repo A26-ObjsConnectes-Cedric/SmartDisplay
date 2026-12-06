@@ -14,7 +14,6 @@ ResetButton::ResetButton(uint8_t pin, uint8_t pressedLevel, unsigned long holdMs
       releasingSince(0) {}
 
 void ResetButton::begin() {
-  // GPIO 35 : pas de pull-up interne, donc INPUT
   pinMode(pin, INPUT);
 
   enabled = (digitalRead(pin) != pressedLevel);
