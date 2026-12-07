@@ -1,0 +1,98 @@
+classDiagram
+direction TB
+class IMessageSource{
+<<interface>>
++begin()
++readMessage(Message&) bool
+}
+class IConfigSource{
+<<interface>>
++begin()
++readConfig(PanelConfig&) bool
+}
+class IEventPublisher{
+<<interface>>
++publishState(name, ledOn)
++publishMessage(Message)
++publishAck(Message)
++publishConfigAck(duration, brightness)
+}
+class SourceMqtt
+class ButtonSource
+class ConfigSourceMqtt
+class MqttPublisher
+class StateMachine{
+-State currentState
+-Message currentMessage
+-PanelConfig pendingConfig
+-displayDurationMs
+-brightnessPct
++begin()
++update()
++publishState()
+}
+class Display{
++begin() bool
++showIdle()
++showMessage(Message)
++showError(reason)
++showWifiSetup(ap, address)
++setBrightness(pct)
+}
+class LedActuator{
++begin()
++turnOn()
++turnOff()
++isOn() bool
+}
+class MqttService{
++begin()
++update()
++publish(topic, payload, retained) bool
++subscribe(topic, handler) bool
++setWill(topic, payload)
+}
+class WifiService{
++begin()
++update()
++resetCredentials()
+}
+class ResetButton{
++begin()
++update() bool
+}
+class MessageParser{
++parse(payload, Message&, error)$ bool
+}
+class ConfigParser{
++parse(payload, PanelConfig&, error)$ bool
+}
+class Message{
+-id
+-text
+-type
++isValid() bool
+}
+class PanelConfig{
++valid
++displayDurationS
++brightnessPct
+}
+IMessageSource <|.. SourceMqtt
+IMessageSource <|.. ButtonSource
+IConfigSource <|.. ConfigSourceMqtt
+IEventPublisher <|.. MqttPublisher
+StateMachine --> IMessageSource
+StateMachine --> IConfigSource
+StateMachine --> IEventPublisher
+StateMachine --> Display
+StateMachine --> LedActuator
+StateMachine *-- Message
+StateMachine *-- PanelConfig
+SourceMqtt --> MqttService
+ConfigSourceMqtt --> MqttService
+MqttPublisher --> MqttService
+SourceMqtt ..> MessageParser
+ConfigSourceMqtt ..> ConfigParser
+WifiService ..> Display : événements via main
+ResetButton ..> WifiService : appui long via main

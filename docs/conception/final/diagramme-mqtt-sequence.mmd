@@ -1,0 +1,20 @@
+sequenceDiagram
+participant G as Grafana (formulaire)
+participant N as Node-RED
+participant B as Broker MQTT
+participant E as ESP32
+participant I as InfluxDB
+G->>N: POST /smartdisplay/cmd (x-api-key)
+N->>N: valide, nettoie, génère l'id
+N-->>G: 202 {status:sent, id}
+N->>B: publish ariane/smartdisplay/cmd
+N->>I: panel_command
+B->>E: cmd
+E->>E: valide le JSON, affiche, DEL si alerte
+E->>B: state (retained)
+E->>B: data
+E->>B: ack {status:displayed}
+E->>B: state ACK_SENT
+B->>N: state, data, ack
+N->>I: panel_state, panel_message, panel_ack (latence)
+I->>G: requêtes Flux (historique)

@@ -1,0 +1,10 @@
+flowchart LR
+G["Grafana :3000<br/>formulaires + tableau de bord"] -->|"HTTP POST + x-api-key"| N["Node-RED :3001"]
+N -->|"cmd, config"| B(("Broker MQTT :3005"))
+B -->|"cmd, config"| E["ESP32<br/>SmartDisplay"]
+E -->|"state, data, ack"| B
+B -->|"state, data, ack"| N
+N -->|"écriture"| I[("InfluxDB :3002<br/>bucket smartdisplay")]
+I -->|"Flux"| G
+E --- O["OLED SSD1306<br/>DEL GPIO 26<br/>Bouton GPIO 35"]
+W["Portail WiFiManager<br/>SmartDisplay-AP"] -.->|"réseau Wi-Fi"| E
