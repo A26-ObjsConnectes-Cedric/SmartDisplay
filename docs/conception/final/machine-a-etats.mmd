@@ -1,0 +1,13 @@
+stateDiagram-v2
+direction LR
+[*] --> IDLE
+IDLE --> MESSAGE_RECEIVED : message lu
+IDLE --> CONFIGURING : configuration lue
+MESSAGE_RECEIVED --> DISPLAYING : message valide<br/>affiche, DEL, publie data
+MESSAGE_RECEIVED --> ERROR : message invalide
+DISPLAYING --> ACK_SENT : publie l'ACK (1 tour)
+ACK_SENT --> MESSAGE_RECEIVED : nouveau message
+ACK_SENT --> IDLE : durée d'affichage écoulée<br/>DEL éteinte
+CONFIGURING --> IDLE : config appliquée<br/>publie l'ACK de config
+CONFIGURING --> ERROR : config invalide
+ERROR --> IDLE : après 3 s
