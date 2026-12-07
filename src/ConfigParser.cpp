@@ -19,6 +19,7 @@ bool ConfigParser::parse(const char* payload, PanelConfig& config, String& error
 
   PanelConfig parsed;
 
+  // Un champ absent (ou nul) est simplement ignoré ; un champ présent doit être un entier
   JsonVariantConst duration = doc["display_duration_s"];
   if (!duration.isNull()) {
     if (!duration.is<int>()) {

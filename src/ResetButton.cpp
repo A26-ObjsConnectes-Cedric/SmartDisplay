@@ -14,7 +14,6 @@ ResetButton::ResetButton(uint8_t pin, uint8_t pressedLevel, unsigned long holdMs
       releasingSince(0) {}
 
 void ResetButton::begin() {
-    
   pinMode(pin, INPUT);
 
   enabled = (digitalRead(pin) != pressedLevel);
@@ -32,7 +31,7 @@ bool ResetButton::update() {
   unsigned long now = millis();
 
   if (isPressed) {
-    releasing = false;  
+    releasing = false;  // un rebond court n'interrompt pas l'appui
     if (!pressed) {
       pressed = true;
       fired = false;
@@ -45,6 +44,7 @@ bool ResetButton::update() {
     return false;
   }
 
+  // Bouton relâché : l'appui n'est terminé qu'après un relâchement stable (anti-rebond)
   if (pressed) {
     if (!releasing) {
       releasing = true;
