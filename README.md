@@ -119,7 +119,7 @@ docs/rapport/                                                      rapport final
 Les fiches de tests fonctionnels et de robustesse (Annexe E), la revue de code (Annexe F) et le journal des versions (Annexe G) sont dans le rapport final (`docs/rapport/`). Sept suites de tests automatisés sur PC (analyseurs JSON, service Wi-Fi, bouton, écran, séquence complète) ont servi de test de régression.
 
 ## Journal des versions
-Voir `CHANGELOG.md` (résumé) et l'Annexe G dans `docs/rapport/` (détail avec tests et commits).
+Voir `docs/rapport/` (détail avec tests et commits).
 
 ## Limites connues
 Latence variable (connexion MQTT bloquante 2 à 3 s au maximum) ; un seul message en attente à la fois ; messages perdus pendant une coupure (QoS 0) ; configuration non mémorisée au redémarrage (10 s, 80 %) ; MQTT et HTTP non chiffrés ; écran limité à l'ASCII.
